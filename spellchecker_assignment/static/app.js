@@ -24,6 +24,7 @@ $('checkBtn').addEventListener('click', async () => {
     renderHighlights(data.original, data.issues);
     renderIssues(data.issues);
     renderRetained(data.retained || []);
+    $('acceptAll').disabled = !data.issues.some((i) => i.suggestions.length);
     const lexiconNote = data.lexicon.includes('fallback') ? ' Offline fallback lexicon active; install requirements for full dictionary.' : '';
     $('status').textContent = `${data.issues.length} potential issue(s) found.${lexiconNote}`;
   } catch (error) {
@@ -79,9 +80,13 @@ function renderIssues(issues) {
       const acceptButton = document.createElement('button');
       acceptButton.type = 'button';
       acceptButton.textContent = 'Accept';
+      acceptButton.dataset.issue = index;
+      acceptButton.dataset.word = suggestion.word;
+      acceptButton.className = 'accept';
       acceptButton.addEventListener('click', () => {
         accepted.set(index, suggestion.word);
         updateCorrected();
+        refreshAcceptedState();
       });
       const rejectButton = document.createElement('button');
       rejectButton.type = 'button';
@@ -90,6 +95,7 @@ function renderIssues(issues) {
       rejectButton.addEventListener('click', () => {
         accepted.delete(index);
         updateCorrected();
+        refreshAcceptedState();
       });
       row.append(label, reason, acceptButton, rejectButton);
       card.append(row);
@@ -134,3 +140,21 @@ function renderRetained(items) {
     root.append(p);
   });
 }
+
+function refreshAcceptedState() {
+  document.querySelectorAll('button.accept').forEach((btn) => {
+    const chosen = accepted.get(Number(btn.dataset.issue)) === btn.dataset.word;
+    btn.textContent = chosen ? 'Accepted \u2713' : 'Accept';
+    btn.style.background = chosen ? '#1f7a3d' : '';
+  });
+  const n = accepted.size;
+  $('status').textContent = n ? `${n} correction(s) accepted. See the corrected text below.` : $('status').textContent;
+}
+
+$('acceptAll').addEventListener('click', () => {
+  latestIssues.forEach((issue, index) => {
+    if (issue.suggestions.length) accepted.set(index, issue.suggestions[0].word);
+  });
+  updateCorrected();
+  refreshAcceptedState();
+});
