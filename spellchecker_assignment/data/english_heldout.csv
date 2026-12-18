@@ -1,0 +1,33 @@
+id,text,error_token,expected_correction,category,has_error
+H01,The commitee will review the proposal tomorrow.,commitee,committee,non-word,1
+H02,Please confirm your adress before the deadline.,adress,address,non-word,1
+H03,The server returned an unexpeted response.,unexpeted,unexpected,non-word,1
+H04,She definately wants to join the team.,definately,definitely,non-word,1
+H05,We should acommodate the new requirements.,acommodate,accommodate,non-word,1
+H06,The reserch paper was accepted yesterday.,reserch,research,non-word,1
+H07,There project was submitted on time.,There,Their,real-word-context,1
+H08,I think you're report is ready.,you're,your,real-word-context,1
+H09,The company is bigger then ours.,then,than,real-word-context,1
+H10,We went to the market and than bought fruit.,than,then,real-word-context,1
+H11,"The weather is nice, so I wonder weather we should walk.",weather,whether,real-word-context,1
+H12,Its a long way to the station.,Its,It's,real-word-context,1
+H13,This change will effect the final score.,effect,affect,real-word-context,1
+H14,The studnts submited ther assignmnt late.,studnts;submited;ther;assignmnt,students;submitted;their;assignment,multiple-errors,1
+H15,I recieved a mesage from the departmnt yesterday.,recieved;mesage;departmnt,received;message;department,multiple-errors,1
+H16,Their going too the librery tomorrow.,Their;too;librery,They're;to;library,multiple-errors,1
+H17,Plese sned the documnt befor friday.,Plese;sned;documnt;befor,Please;send;document;before,multiple-errors,1
+H18,Can you addres the issue in the next sprint?,addres,address,ambiguous-candidate,1
+H19,Anjali presented the results at Infosys in Bengaluru.,,,proper-noun-domain,0
+H20,We deployed the model on AWS using Docker and TCP port 8080.,,,proper-noun-domain,0
+H21,The TF-IDF features were fed into a scikit-learn classifier.,,,proper-noun-domain,0
+H22,The NLP team at Salesforce uses Kubernetes and Jupyter notebooks.,,,proper-noun-domain,0
+H23,Dr. Sharma reviewed the MRI scan before surgery.,,,proper-noun-domain,0
+H24,She will read the book tomorrow.,,,ambiguous-candidate,0
+H25,The bark of the tree was rough.,,,ambiguous-candidate,0
+H26,I wonder whether the weather will change tomorrow.,,,correct-sentence,0
+H27,It's important that you're informed about its purpose.,,,correct-sentence,0
+H28,They are going to see the sea from there.,,,correct-sentence,0
+H29,"The team lost more than it gained, but then it recovered.",,,correct-sentence,0
+H30,Their results are better than ours.,,,correct-sentence,0
+H31,You're welcome to review your notes before the exam.,,,correct-sentence,0
+H32,"I don't want to lose the files, so the lid is not loose.",,,correct-sentence,0

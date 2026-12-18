@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>NLP Assignment 1 - Technical Report</title>
+<style>
+@page{size:A4;margin:18mm}
+body{font-family:Helvetica,Arial,'Kohinoor Devanagari','Devanagari Sangam MN',sans-serif;font-size:10.5pt;line-height:1.45;color:#111}
+h1{font-size:20pt;margin:0 0 4px}h2{font-size:14pt;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:2px}h3{font-size:11.5pt;margin:12px 0 4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9pt}th,td{border:1px solid #888;padding:3px 5px;text-align:left;vertical-align:top}th{background:#e8e8e8}
+.cover{text-align:center;margin:30px 0}.cover table{width:80%;margin:14px auto;font-size:11pt}.note{background:#fff6dc;border:1px solid #d9b84a;padding:6px 8px;margin:8px 0}
+img{max-width:100%}code{font-size:9.5pt}.pb{page-break-before:always}
+</style></head><body>
+<div class="cover"><h1>Intelligent Context-Aware Spell Checker</h1>
+<div>NLP Applications - Assignment 1: Technical Report (Task A and Task B)</div>
+<h3>Group members</h3>
+<table><tr><th>#</th><th>Name</th><th>Registration number</th></tr><tr><td>1</td><td>Shreyash Sompurkar</td><td>2025AA05101</td></tr><tr><td>2</td><td>Aniket Dhokane</td><td>2025AA05103</td></tr><tr><td>3</td><td>SHREYA K LONI</td><td>2025AB05287</td></tr><tr><td>4</td><td>PRASHASTHI K KANCHAN</td><td>2025AB05251</td></tr></table></div>
+
+<h2>1. Summary</h2>
+<p>We built a Flask + HTML/JavaScript spell checker that finds non-word and real-word errors, ranks candidate corrections, protects proper nouns, abbreviations and domain terms, abstains when unsure, and never edits text without the user's approval. We compared it with a plain dictionary baseline on a 30-sentence development set and a separate 32-sentence held-out set, then ran it unchanged on Hindi / code-mixed text (Task B), analysed the failures, and added one lightweight Hindi-aware enhancement.</p>
+<div class="note"><b>Read the numbers with care.</b> All four datasets were written by the group, so they are not independent of our expectations. The development sets were used while writing rules; the held-out sets were written afterwards and scored once before any further change. The sets are small (18-32 sentences), so a difference of one or two sentences is not statistically meaningful. Our development-set scores of 1.00 are therefore not a claim of a perfect system; the held-out set is the better estimate.</div>
+
+<h2>2. Task A - System design</h2>
+<h3>2.1 Pipeline</h3>
+<p>Tokenise (keeping apostrophes, hyphenated compounds and Devanagari) &rarr; detect sentence boundaries &rarr; classify each token (protected / known word / non-word) &rarr; for non-words generate candidates with <code>pyspellchecker</code> (edit distance &le; 2: insertion, deletion, substitution; adjacent transposition is detected explicitly) &rarr; rank &rarr; abstain or suggest; for known words check the real-word confusion sets &rarr; present issues with explanation; the user accepts, rejects or picks an alternative. The original text is never modified automatically.</p>
+<h3>2.2 Ranking and parameters</h3>
+<p><code>score = wL * similarity + wF * log-frequency + wC * context_support</code> with (wL, wF, wC) = (0.60, 0.25, 0.15). Similarity (edit-distance based, with a transposition adjustment) is the strongest evidence for a non-word. Frequency separates common from rare candidates. Context support comes from the neighbouring words and from a document-consistency bonus (0.7) when a candidate already occurs elsewhere in the text. The abstain threshold is 0.62 (0.80 in code-mixed sentences) so that low-confidence guesses are not shown.</p>
+<h3>2.3 Weight study</h3>
+<p><code>weight_study.py</code> scored every (wL, wF, wC) on a 0.1 grid (66 settings) by top-1 accuracy on the labelled non-word targets (dev 22, held-out 23). Findings: 30 of the 66 settings reach 100% on the dev targets, so many settings are equivalent on this small data; similarity alone (1.0/0/0) gives 86.4% dev / 87.0% held-out; dropping similarity (0/0.6/0.4) gives 86.4% / 91.3%; a combination is better than either signal alone. Our default scores 100% / 100% on both sets, as do the nearest grid points (0.6/0.2/0.2 and 0.6/0.3/0.1). Because many settings tie, the study supports "a mixture with similarity as the largest weight works" but does <i>not</i> prove 0.60/0.25/0.15 is optimal. Full table: <code>results/weight_study.csv</code>.</p>
+<h3>2.4 Real-word errors</h3>
+<p>Class-based confusion sets (their/there, you're/your, to/too, from/form, see/sea, weather/whether, than/then, its/it's, affect/effect, lose/loose, accept/except). Each set uses cue words around the token (for example a following verb phrase for <i>their/there</i>). A change is suggested only when the cues favour exactly one member by a margin; with no or conflicting evidence the word is left alone. This keeps correct uses such as "They left their bags over there." unflagged.</p>
+<h3>2.5 Protected words and abstention</h3>
+<p>All-capital abbreviations, mixed-case brands, a domain-term list, hyphenated compounds, contractions and unknown capitalised words in mid-sentence (treated as proper nouns) are kept and shown in a "words deliberately left unchanged" panel with the reason. When no candidate reaches the threshold, the issue is shown with no suggestion.</p>
+
+<h2 class="pb">3. Task A - Evaluation</h2>
+<h3>3.1 Datasets</h3>
+<p>English development set: 30 sentences (6 non-word, 6 real-word, 3 ambiguous-candidate, 4 multiple-error, 4 proper-noun/domain, 7 correct). English held-out set: 32 sentences covering the same six categories, including correct sentences that use confusion words correctly. Files: <code>data/english_test.csv</code>, <code>data/english_heldout.csv</code>.</p>
+<h3>3.2 Metrics</h3>
+<p>A sentence is positive if at least one token is flagged. Precision = TP/(TP+FP), recall = TP/(TP+FN), F1 = 2PR/(P+R). Target level: detection rate (labelled error tokens flagged), top-1 among detected, strict correction accuracy (missed targets count as wrong). False-correction rate = clean sentences with any flag / clean sentences. False flags = flagged tokens that are not labelled targets.</p>
+<h3>3.3 Results - development set (30 sentences)</h3><table><tr><th>System</th><th>TP/FP/FN/TN</th><th>P</th><th>R</th><th>F1</th><th>Target detect.</th><th>Top-1</th><th>Strict acc.</th><th>False-corr. rate</th><th>False flags</th></tr><tr><td>Baseline (dictionary + nearest word)</td><td>10/4/6/10</td><td>0.71</td><td>0.62</td><td>0.67</td><td>0.77</td><td>0.75</td><td>0.58</td><td>0.29</td><td>7</td></tr><tr><td>Proposed (Task A)</td><td>16/0/0/14</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.00</td><td>0</td></tr></table>
+<h3>3.4 Results - held-out set (32 sentences, first run)</h3><table><tr><th>System</th><th>TP/FP/FN/TN</th><th>P</th><th>R</th><th>F1</th><th>Target detect.</th><th>Top-1</th><th>Strict acc.</th><th>False-corr. rate</th><th>False flags</th></tr><tr><td>Baseline (dictionary + nearest word)</td><td>11/5/7/9</td><td>0.69</td><td>0.61</td><td>0.65</td><td>0.68</td><td>0.79</td><td>0.54</td><td>0.36</td><td>14</td></tr><tr><td>Proposed (Task A)</td><td>18/2/0/12</td><td>0.90</td><td>1.00</td><td>0.95</td><td>0.96</td><td>1.00</td><td>0.96</td><td>0.14</td><td>2</td></tr></table>
+<p>The baseline misses every real-word error (its dictionary accepts both words) and flags proper nouns and domain terms (for example API, PyTorch, NLP, GitHub). The proposed system removes both problems on the development set. On the held-out set it drops to precision 0.90 / F1 0.95 with two false flags and one miss, which is the more honest estimate of generalisation.</p>
+<h3>3.5 Failure cases</h3>
+<table><tr><th>#</th><th>Input</th><th>What happened</th><th>Likely cause</th></tr>
+<tr><td>F1</td><td>H16: "Their going too the librery tomorrow."</td><td>"too" and "librery" are corrected, but <i>their</i> is not changed to <i>they're</i>.</td><td>No they're confusion set; "their + verb-ing" cue was not implemented.</td></tr>
+<tr><td>F2</td><td>H19: "Anjali presented the results at Infosys in Bengaluru."</td><td>"Anjali" flagged (suggested "Anal", "Annals").</td><td>Sentence-initial names cannot use the mid-sentence capitalisation cue for proper nouns; the name is not in the lexicon.</td></tr>
+<tr><td>F3</td><td>H23: "Dr. Sharma reviewed the MRI scan before surgery."</td><td>"Sharma" flagged (suggested "Dharma", "Sharia").</td><td>After the abbreviation "Dr." the sentence-boundary logic treats the next word as sentence-initial, so the proper-noun protection is skipped.</td></tr>
+<tr><td>F4</td><td>M15 (multilingual dev): "Paani garam hai."</td><td>"garam" flagged (suggested "gram").</td><td>Romanised Hindi word missing from the lexicon (open vocabulary; spellings vary).</td></tr>
+<tr><td>F5</td><td>N12 (multilingual held-out): "Tum mera intezaar karo, main aa raha hoon."</td><td>"aa" flagged, no suggestion.</td><td>Short Romanised token not in lexicon and not matched by the verb-stem patterns.</td></tr></table>
+<p>We did not tune these away after seeing the held-out results; they are listed in <code>results/failures.csv</code>.</p>
+
+<h2 class="pb">4. Task B - Hindi and code-mixed text</h2>
+<h3>4.1 Dataset</h3><p>20-sentence development set and 18-sentence held-out set with Devanagari-only, Romanised Hindi, code-mixed, ambiguous cross-language and English control sentences (<code>data/multilingual_test.csv</code>, <code>data/multilingual_heldout.csv</code>). They contain only a few labelled English typos (dev 2, held-out 4), so they mainly measure unwanted flags on correct text. They do not measure Hindi spelling correction.</p>
+<h3>4.2 Task A run unchanged (before) - development set</h3><table><tr><th>System</th><th>TP/FP/FN/TN</th><th>P</th><th>R</th><th>F1</th><th>Target detect.</th><th>Top-1</th><th>Strict acc.</th><th>False-corr. rate</th><th>False flags</th></tr><tr><td>Baseline</td><td>2/11/0/7</td><td>0.15</td><td>1.00</td><td>0.27</td><td>1.00</td><td>0.00</td><td>0.00</td><td>0.61</td><td>32</td></tr><tr><td>Task A unchanged (before)</td><td>2/11/0/7</td><td>0.15</td><td>1.00</td><td>0.27</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.61</td><td>31</td></tr><tr><td>Task A + Hindi enhancement (after)</td><td>2/1/0/17</td><td>0.67</td><td>1.00</td><td>0.80</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.06</td><td>1</td></tr></table>
+<h3>4.3 Held-out set</h3><table><tr><th>System</th><th>TP/FP/FN/TN</th><th>P</th><th>R</th><th>F1</th><th>Target detect.</th><th>Top-1</th><th>Strict acc.</th><th>False-corr. rate</th><th>False flags</th></tr><tr><td>Baseline</td><td>4/11/0/3</td><td>0.27</td><td>1.00</td><td>0.42</td><td>1.00</td><td>0.50</td><td>0.50</td><td>0.79</td><td>56</td></tr><tr><td>Task A unchanged (before)</td><td>4/11/0/3</td><td>0.27</td><td>1.00</td><td>0.42</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.79</td><td>56</td></tr><tr><td>Task A + Hindi enhancement (after)</td><td>4/1/0/13</td><td>0.80</td><td>1.00</td><td>0.89</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.07</td><td>1</td></tr></table>
+<h3>4.4 Failure-cause analysis</h3>
+<table><tr><th>Stage</th><th>What goes wrong</th><th>Example</th></tr>
+<tr><td>Tokenisation</td><td>Devanagari and code-mixed text need script-aware tokens; punctuation such as the danda is not a Latin delimiter.</td><td>"मुझे पानी चाहिए।"</td></tr>
+<tr><td>Vocabulary</td><td>An English dictionary contains no Romanised Hindi, so correct transliterations are non-words. This is the main cause of false flags.</td><td>"Kal", "hai", "aana", "Mujhe"</td></tr>
+<tr><td>Language identification</td><td>No per-token language decision; a Romanised Hindi word cannot be told apart from a misspelt English word.</td><td>"hai" vs "hail"</td></tr>
+<tr><td>Candidate generation</td><td>Candidates come only from English; they are plausible-looking but wrong.</td><td>hai &rarr; hail, hair; Mujhe &rarr; Much</td></tr>
+<tr><td>Context</td><td>English neighbours give no support to Hindi words, so wrong candidates win.</td><td>"karni" &rarr; "karin"</td></tr>
+<tr><td>Ranking / abstention</td><td>Similarity dominates; the English threshold lets low-quality suggestions through.</td><td>Task A flags 31 tokens in dev (56 in held-out) where the correct output is nothing.</td></tr></table>
+<h3>4.5 Enhancement and before/after</h3>
+<p>One lightweight change (multilingual mode): keep Devanagari tokens, protect Romanised Hindi using a lexicon plus verb-stem + suffix patterns (for example <i>kar-ni, ja-na</i>), and use a stricter abstain threshold when &ge; 30% of a sentence is non-English. On the development set the false-correction rate falls from 0.61 to 0.06 and F1 rises from 0.27 to 0.80; on the held-out set from 0.79 to 0.07 and 0.42 to 0.89. Detection of the labelled English typos stays at 1.00. The lexicon was written while looking at the development set, so the development gain is optimistic; the held-out gain is the fairer number. Remaining misses: "garam" (dev) and "aa" (held-out).</p>
+<p><b>English regression:</b> on both English sets the English-mode and multilingual-mode results are identical (dev 1.00 F1, held-out 0.95 F1, 0 and 2 false flags), so the enhancement did not change English behaviour on these sets. Caveat: the enhancement is a protection list, so an English typo that coincides with a Romanised Hindi word would be missed; our sets are too small to measure this.</p>
+
+<h2 class="pb">5. Multilingual architecture</h2>
+<img src="../results/workflow.png" alt="Workflow diagram">
+<p><b>Workflow:</b> input &rarr; script-aware tokenisation &rarr; per-token language identification (script + lexicon + character n-grams) &rarr; route: English tokens to the Task A checker; Devanagari / Romanised Hindi tokens to a Hindi lexicon (and, with more resources, a Hindi spell model); mixed tokens abstain &rarr; context-aware ranking &rarr; user review.</p>
+<table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Language identification</td><td>Script check for Devanagari; for Latin script a token-level classifier (lexicon lookup plus character n-grams), smoothed by neighbouring tokens.</td></tr>
+<tr><td>Lexicons / models</td><td>One lexicon per language plus a transliteration-variant map (kaise / kaisay); frequency lists from public corpora.</td></tr>
+<tr><td>Transliteration</td><td>Normalise Romanised variants to a canonical form before lookup; accept several spellings instead of "correcting" them.</td></tr>
+<tr><td>Code-mixing</td><td>Check each token in its own language; raise the abstain threshold in mixed sentences; never mix candidate lists across languages.</td></tr>
+<tr><td>Evaluation</td><td>Per-language precision/recall, false-correction rate on correct mixed text, and native-speaker annotation.</td></tr></table>
+
+<h2>6. Comparison of NLP approaches</h2>
+<table><tr><th>Approach</th><th>Strengths</th><th>Weaknesses</th><th>Fit here</th></tr>
+<tr><td>Lexicon + edit distance (ours)</td><td>Fast, explainable, no training data</td><td>Weak on real-word errors, open vocabulary and code-mixing</td><td>Good baseline for Task A</td></tr>
+<tr><td>Noisy-channel / n-gram language model</td><td>Uses context probabilistically</td><td>Needs a corpus per language; sparse on code-mixed text</td><td>Natural next step</td></tr>
+<tr><td>Neural / transformer (masked LM, seq2seq)</td><td>Strong context, handles real-word errors and multiple languages</td><td>Heavy, harder to explain, may over-correct names and transliterations</td><td>Best accuracy; needs care to abstain</td></tr></table>
+
+<h2>7. Practical testing of existing products</h2>
+<div class="note"><b>Not yet done.</b> The assignment asks for tests of at least two existing products (for example Grammarly and LanguageTool) on a common subset of our sentences. We have not run these tests, so no results are reported here, to avoid inventing them. <code>product_test_template.csv</code> lists the inputs and columns to fill in after testing, and the screenshots must be taken at the same time.</div>
+<h2>8. Screenshots</h2>
+<div class="note"><b>Pending.</b> Capture in the Virtual Lab: (1) app running, (2) several errors highlighted, (3) one accepted and one rejected correction, (4) original/corrected text with terminal output, (5) multilingual input, (6) a failure or abstention case. Save in <code>screenshots/</code>.</div>
+
+<h2>9. Limitations</h2>
+<ul><li>Datasets are authored by the group and small; scores are descriptive, not statistically significant.</li><li>Confusion sets cover a fixed list; there is no they're rule and cues are simple.</li><li>Names at the start of a sentence or after "Dr." can be flagged.</li><li>Hindi support is protection, not correction; the Romanised lexicon is small and open-ended.</li><li>No external product comparison yet.</li></ul>
+
+<h2>10. References</h2>
+<ol><li>Jurafsky, D. and Martin, J. H. <i>Speech and Language Processing</i> (3rd ed. draft), chapter on spelling correction and the noisy channel model.</li>
+<li>Norvig, P. "How to Write a Spelling Corrector." norvig.com/spell-correct.html.</li>
+<li>Barrus, T. <i>pyspellchecker</i> documentation. pyspellchecker.readthedocs.io.</li>
+<li>Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions and reversals. <i>Soviet Physics Doklady</i> 10(8).</li>
+<li>Damerau, F. J. (1964). A technique for computer detection and correction of spelling errors. <i>CACM</i> 7(3).</li>
+<li>Flask documentation. flask.palletsprojects.com.</li></ol>
+</body></html>

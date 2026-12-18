@@ -1,0 +1,33 @@
+id,text,category,label_has_error,flagged,targets,expected,flagged_tokens
+H01,The commitee will review the proposal tomorrow.,non-word,1,1,commitee,committee,commitee->committee
+H02,Please confirm your adress before the deadline.,non-word,1,1,adress,address,adress->address
+H03,The server returned an unexpeted response.,non-word,1,1,unexpeted,unexpected,unexpeted->unexpected
+H04,She definately wants to join the team.,non-word,1,1,definately,definitely,definately->definitely
+H05,We should acommodate the new requirements.,non-word,1,1,acommodate,accommodate,acommodate->accommodate
+H06,The reserch paper was accepted yesterday.,non-word,1,1,reserch,research,reserch->research
+H07,There project was submitted on time.,real-word-context,1,1,There,Their,There->Their
+H08,I think you're report is ready.,real-word-context,1,1,you're,your,you're->your
+H09,The company is bigger then ours.,real-word-context,1,1,then,than,then->than
+H10,We went to the market and than bought fruit.,real-word-context,1,1,than,then,than->then
+H11,"The weather is nice, so I wonder weather we should walk.",real-word-context,1,1,weather,whether,weather->whether
+H12,Its a long way to the station.,real-word-context,1,1,Its,It's,Its->It's
+H13,This change will effect the final score.,real-word-context,1,1,effect,affect,effect->affect
+H14,The studnts submited ther assignmnt late.,multiple-errors,1,1,studnts;submited;ther;assignmnt,students;submitted;their;assignment,studnts->students;submited->submitted;ther->their;assignmnt->assignment
+H15,I recieved a mesage from the departmnt yesterday.,multiple-errors,1,1,recieved;mesage;departmnt,received;message;department,recieved->received;mesage->message;departmnt->department
+H16,Their going too the librery tomorrow.,multiple-errors,1,1,Their;too;librery,They're;to;library,too->to;librery->library
+H17,Plese sned the documnt befor friday.,multiple-errors,1,1,Plese;sned;documnt;befor,Please;send;document;before,Plese->Please;sned->send;documnt->document;befor->before
+H18,Can you addres the issue in the next sprint?,ambiguous-candidate,1,1,addres,address,addres->address
+H19,Anjali presented the results at Infosys in Bengaluru.,proper-noun-domain,0,1,,,Anjali->Anal
+H20,We deployed the model on AWS using Docker and TCP port 8080.,proper-noun-domain,0,0,,,
+H21,The TF-IDF features were fed into a scikit-learn classifier.,proper-noun-domain,0,0,,,
+H22,The NLP team at Salesforce uses Kubernetes and Jupyter notebooks.,proper-noun-domain,0,0,,,
+H23,Dr. Sharma reviewed the MRI scan before surgery.,proper-noun-domain,0,1,,,Sharma->Dharma
+H24,She will read the book tomorrow.,ambiguous-candidate,0,0,,,
+H25,The bark of the tree was rough.,ambiguous-candidate,0,0,,,
+H26,I wonder whether the weather will change tomorrow.,correct-sentence,0,0,,,
+H27,It's important that you're informed about its purpose.,correct-sentence,0,0,,,
+H28,They are going to see the sea from there.,correct-sentence,0,0,,,
+H29,"The team lost more than it gained, but then it recovered.",correct-sentence,0,0,,,
+H30,Their results are better than ours.,correct-sentence,0,0,,,
+H31,You're welcome to review your notes before the exam.,correct-sentence,0,0,,,
+H32,"I don't want to lose the files, so the lid is not loose.",correct-sentence,0,0,,,

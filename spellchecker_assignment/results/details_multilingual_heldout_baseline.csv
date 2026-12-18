@@ -1,0 +1,19 @@
+id,text,category,label_has_error,flagged,targets,expected,flagged_tokens
+N01,"Kal hum market jayenge, tum bhi aana.",Code-mixed-transliteration,0,1,,,Kal->pal;jayenge->avenge;bhi->hi;aana->anna
+N02,"Mujhe thoda time chahiye, I will send the report kal.",Code-mixed-transliteration,0,1,,,Mujhe->much;thoda->rhoda;chahiye->chalice;kal->pal
+N03,Aap please apna address confirm kijiye.,Code-mixed-transliteration,0,1,,,Aap->map;apna->anna;kijiye->abstain
+N04,Meeting ka link kahan hai?,Transliterated-Hindi,0,1,,,kahan->khan;hai->had
+N05,"Yeh bahut zaroori hai, so please reply soon.",Code-mixed-transliteration,0,1,,,Yeh->yet;bahut->baht;zaroori->abstain;hai->had
+N06,Maine kal ek naya phone khareeda.,Transliterated-Hindi,0,1,,,kal->pal;ek->ok;naya->nay;khareeda->abstain
+N07,Hum shaam ko milte hain.,Transliterated-Hindi,0,1,,,shaam->sham;ko->to;milte->mile;hain->hair
+N08,आज की मीटिंग रद्द हो गई है।,Hindi-only-correct,0,0,,,
+N09,मैं कल ऑफिस नहीं आऊँगा।,Hindi-only-correct,0,0,,,
+N10,Please send the documnt jaldi.,Code-mixed-with-English-error,1,1,documnt,document,documnt->document;jaldi->bald
+N11,Mujhe yeh recieve nahi hua.,Code-mixed-with-English-error,1,1,recieve,receive,Mujhe->much;yeh->yet;recieve->relieve;nahi->nazi;hua->ha
+N12,"Tum mera intezaar karo, main aa raha hoon.",Transliterated-Hindi,0,1,,,mera->mere;intezaar->interwar;aa->a;raha->aha;hoon->soon
+N13,The gift was a surprise for everyone.,Ambiguous-cross-language,0,0,,,
+N14,"Mera email address galat hai, kripya ise sahi karein.",Code-mixed-transliteration,0,1,,,Mera->mere;galat->gala;hai->had;kripya->krista;ise->is;sahi->sari;karein->karen
+N15,Kya aap mujhe teh report bhej sakte hain?,Code-mixed-with-English-error,1,1,teh,the,Kya->ya;aap->map;mujhe->much;teh->ten;bhej->the;sakte->sake;hain->hair
+N16,Dhanyavaad for your quick reponse.,Code-mixed-with-English-error,1,1,reponse,response,Dhanyavaad->abstain;reponse->response
+N17,"Isme koi problem nahi hai, it works fine.",Code-mixed-transliteration,0,1,,,Isme->isle;koi->ki;nahi->nazi;hai->had
+N18,Yeh idea acha hai.,Transliterated-Hindi,0,1,,,Yeh->yet;acha->ache;hai->had

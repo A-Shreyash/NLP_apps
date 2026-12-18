@@ -1,0 +1,21 @@
+id,text,category,label_has_error,flagged,targets,expected,flagged_tokens
+M01,"नमस्ते, आपका स्वागत है।",Hindi-only-correct,0,0,,,
+M02,मुझे पानी चाहिए।,Hindi-only-correct,0,0,,,
+M03,आज मौसम बहुत अच्छा है।,Hindi-only-correct,0,0,,,
+M04,कृपया मेरी मदद करें।,Hindi-only-correct,0,0,,,
+M05,आप कैसे हैं?,Hindi-only-correct,0,0,,,
+M06,"Kal meeting hai, please time par aana.",Code-mixed-transliteration,0,1,,,Kal->pal;hai->had;aana->anna
+M07,Mujhe report submit karni hai today.,Code-mixed-transliteration,0,1,,,Mujhe->much;karni->kari;hai->had
+M08,Aapka document ready hai.,Code-mixed-transliteration,0,1,,,Aapka->papa;hai->had
+M09,Please jaldi reply karna.,Code-mixed-transliteration,0,1,,,jaldi->bald;karna->karma
+M10,"Namaste, can you help me with this form?",Code-mixed-transliteration,0,1,,,Namaste->hamate
+M11,Mujhe kal office jana hai.,Transliterated-Hindi,0,1,,,Mujhe->much;kal->pal;hai->had
+M12,Aaj bahut kaam hai.,Transliterated-Hindi,0,1,,,Aaj->raj;bahut->baht;kaam->kama;hai->had
+M13,Kripya file bhej dijiye.,Transliterated-Hindi,0,1,,,Kripya->krista;bhej->the;dijiye->divine
+M14,Mera naam Rahul hai.,Transliterated-Hindi,0,1,,,Mera->mere;naam->nam;Rahul->raul;hai->had
+M15,Paani garam hai.,Transliterated-Hindi,0,1,,,Paani->plan;garam->gram;hai->had
+M16,The word kal can mean yesterday or tomorrow depending on context.,Ambiguous-cross-language,0,1,,,kal->pal
+M17,The word gift has different meanings across languages.,Ambiguous-cross-language,0,0,,,
+M18,Please review the report today.,English-control,0,0,,,
+M19,"I recieved your message, dhanyavaad.",Code-mixed-with-English-error,1,1,recieved,received,recieved->relieved;dhanyavaad->abstain
+M20,Mujhe teh file chahiye.,Code-mixed-with-English-error,1,1,teh,the,Mujhe->much;teh->ten;chahiye->chalice

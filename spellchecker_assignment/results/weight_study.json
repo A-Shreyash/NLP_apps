@@ -1,0 +1,54 @@
+{
+  "non_word_targets": {
+    "dev": 22,
+    "heldout": 23
+  },
+  "grid_points": 66,
+  "best_dev_top1": 1.0,
+  "grid_points_tied_at_best_dev": 30,
+  "min_dev_top1": 0.0,
+  "min_heldout_top1": 0.0435,
+  "max_heldout_top1": 1.0,
+  "default_weights": [
+    0.6,
+    0.25,
+    0.15
+  ],
+  "default_on_grid": {
+    "note": "0.6/0.25/0.15 is off the 0.1 grid; nearest grid point 0.6/0.2/0.2 / 0.6/0.3/0.1 shown",
+    "0.6/0.2/0.2": {
+      "w_lexical": 0.6,
+      "w_frequency": 0.2,
+      "w_context": 0.2,
+      "dev_top1": 1.0,
+      "heldout_top1": 1.0
+    },
+    "0.6/0.3/0.1": {
+      "w_lexical": 0.6,
+      "w_frequency": 0.3,
+      "w_context": 0.1,
+      "dev_top1": 1.0,
+      "heldout_top1": 1.0
+    }
+  },
+  "default_exact": {
+    "dev_top1": 1.0,
+    "heldout_top1": 1.0
+  },
+  "only_lexical": {
+    "w_lexical": 1.0,
+    "w_frequency": 0.0,
+    "w_context": 0.0,
+    "dev_top1": 0.8636,
+    "heldout_top1": 0.8696
+  },
+  "no_lexical": [
+    {
+      "w_lexical": 0.0,
+      "w_frequency": 0.6,
+      "w_context": 0.4,
+      "dev_top1": 0.8636,
+      "heldout_top1": 0.913
+    }
+  ]
+}

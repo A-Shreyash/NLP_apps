@@ -1,0 +1,31 @@
+id,text,category,label_has_error,flagged,targets,expected,flagged_tokens
+E01,I recieved your email yesterday.,non-word,1,1,recieved,received,recieved->received
+E02,The meeting starts tomorow morning.,non-word,1,1,tomorow,tomorrow,tomorow->tomorrow
+E03,Please correct the sentense before submission.,non-word,1,1,sentense,sentence,sentense->sentence
+E04,She is studing natural language processing.,non-word,1,1,studing,studying,studing->studying
+E05,We need to seperate the two files.,non-word,1,1,seperate,separate,seperate->separate
+E06,The model achived high accuracy.,non-word,1,1,achived,achieved,achived->achieved
+E07,Their is a problem in the report.,real-word-context,1,1,Their,There,Their->There
+E08,Your welcome to join the discussion.,real-word-context,1,1,Your,You're,Your->You're
+E09,I have to much work today.,real-word-context,1,1,to,too,to->too
+E10,She travelled form Hyderabad to Delhi.,real-word-context,1,1,form,from,form->from
+E11,I can not sea the result here.,real-word-context,1,1,sea,see,sea->see
+E12,The whether is pleasant today.,real-word-context,1,1,whether,weather,whether->weather
+E13,I recieved teh documnt yestarday.,multiple-errors,1,1,recieved;teh;documnt;yestarday,received;the;document;yesterday,recieved->received;teh->the;documnt->document;yestarday->yesterday
+E14,Plase chek the reslts of the experimnt.,multiple-errors,1,1,Plase;chek;reslts;experimnt,Please;check;results;experiment,Plase->Please;chek->check;reslts->results;experimnt->experiment
+E15,The algorithim has a signifcant improvment.,multiple-errors,1,1,algorithim;signifcant;improvment,algorithm;significant;improvement,algorithim->algorithm;signifcant->significant;improvment->improvement
+E16,We are evaluatting the modle accuraccy.,multiple-errors,1,1,evaluatting;modle;accuraccy,evaluating;model;accuracy,evaluatting->evaluating;modle->model;accuraccy->accuracy
+E17,Python and Flask are used to build the API.,proper-noun-domain,0,0,,,
+E18,The BERT model was fine-tuned using PyTorch.,proper-noun-domain,0,0,,,
+E19,Shreya submitted the NLP assignment on GitHub.,proper-noun-domain,0,0,,,
+E20,The Kubernetes service calls a REST API.,proper-noun-domain,0,0,,,
+E21,I will meet you at the bank.,ambiguous-candidate,0,0,,,
+E22,The bat was left near the window.,ambiguous-candidate,0,0,,,
+E23,The patient was treated by the doctor.,ambiguous-candidate,0,0,,,
+E24,The train arrived at the station on time.,correct-sentence,0,0,,,
+E25,Natural language processing helps computers understand text.,correct-sentence,0,0,,,
+E26,Please submit the assignment before the deadline.,correct-sentence,0,0,,,
+E27,The students are working on their project.,correct-sentence,0,0,,,
+E28,Machine learning models require reliable evaluation data.,correct-sentence,0,0,,,
+E29,Hyderabad is a major technology hub in India.,correct-sentence,0,0,,,
+E30,The application displays suggestions without changing the original text.,correct-sentence,0,0,,,

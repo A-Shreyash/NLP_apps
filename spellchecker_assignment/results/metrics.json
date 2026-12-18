@@ -1,0 +1,303 @@
+{
+  "english_dev": {
+    "baseline": {
+      "sentences": 30,
+      "sentence_level": {
+        "TP": 10,
+        "FP": 4,
+        "FN": 6,
+        "TN": 10,
+        "precision": 0.7143,
+        "recall": 0.625,
+        "f1": 0.6667
+      },
+      "target_level": {
+        "labelled_targets": 26,
+        "detected": 20,
+        "detection_rate": 0.7692,
+        "top1_among_detected": 0.75,
+        "top5_among_detected": 0.9,
+        "strict_correction_accuracy": 0.5769
+      },
+      "clean_sentence_false_correction_rate": 0.2857,
+      "clean_sentences": 14,
+      "false_flags": 7
+    },
+    "proposed": {
+      "sentences": 30,
+      "sentence_level": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "target_level": {
+        "labelled_targets": 26,
+        "detected": 26,
+        "detection_rate": 1.0,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 1.0
+      },
+      "clean_sentence_false_correction_rate": 0.0,
+      "clean_sentences": 14,
+      "false_flags": 0
+    },
+    "proposed+hindi": {
+      "sentences": 30,
+      "sentence_level": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "target_level": {
+        "labelled_targets": 26,
+        "detected": 26,
+        "detection_rate": 1.0,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 1.0
+      },
+      "clean_sentence_false_correction_rate": 0.0,
+      "clean_sentences": 14,
+      "false_flags": 0
+    }
+  },
+  "english_heldout": {
+    "baseline": {
+      "sentences": 32,
+      "sentence_level": {
+        "TP": 11,
+        "FP": 5,
+        "FN": 7,
+        "TN": 9,
+        "precision": 0.6875,
+        "recall": 0.6111,
+        "f1": 0.6471
+      },
+      "target_level": {
+        "labelled_targets": 28,
+        "detected": 19,
+        "detection_rate": 0.6786,
+        "top1_among_detected": 0.7895,
+        "top5_among_detected": 0.8947,
+        "strict_correction_accuracy": 0.5357
+      },
+      "clean_sentence_false_correction_rate": 0.3571,
+      "clean_sentences": 14,
+      "false_flags": 14
+    },
+    "proposed": {
+      "sentences": 32,
+      "sentence_level": {
+        "TP": 18,
+        "FP": 2,
+        "FN": 0,
+        "TN": 12,
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474
+      },
+      "target_level": {
+        "labelled_targets": 28,
+        "detected": 27,
+        "detection_rate": 0.9643,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 0.9643
+      },
+      "clean_sentence_false_correction_rate": 0.1429,
+      "clean_sentences": 14,
+      "false_flags": 2
+    },
+    "proposed+hindi": {
+      "sentences": 32,
+      "sentence_level": {
+        "TP": 18,
+        "FP": 2,
+        "FN": 0,
+        "TN": 12,
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474
+      },
+      "target_level": {
+        "labelled_targets": 28,
+        "detected": 27,
+        "detection_rate": 0.9643,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 0.9643
+      },
+      "clean_sentence_false_correction_rate": 0.1429,
+      "clean_sentences": 14,
+      "false_flags": 2
+    }
+  },
+  "multilingual_dev": {
+    "baseline": {
+      "sentences": 20,
+      "sentence_level": {
+        "TP": 2,
+        "FP": 11,
+        "FN": 0,
+        "TN": 7,
+        "precision": 0.1538,
+        "recall": 1.0,
+        "f1": 0.2667
+      },
+      "target_level": {
+        "labelled_targets": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "top1_among_detected": 0.0,
+        "top5_among_detected": 0.5,
+        "strict_correction_accuracy": 0.0
+      },
+      "clean_sentence_false_correction_rate": 0.6111,
+      "clean_sentences": 18,
+      "false_flags": 32
+    },
+    "proposed": {
+      "sentences": 20,
+      "sentence_level": {
+        "TP": 2,
+        "FP": 11,
+        "FN": 0,
+        "TN": 7,
+        "precision": 0.1538,
+        "recall": 1.0,
+        "f1": 0.2667
+      },
+      "target_level": {
+        "labelled_targets": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 1.0
+      },
+      "clean_sentence_false_correction_rate": 0.6111,
+      "clean_sentences": 18,
+      "false_flags": 31
+    },
+    "proposed+hindi": {
+      "sentences": 20,
+      "sentence_level": {
+        "TP": 2,
+        "FP": 1,
+        "FN": 0,
+        "TN": 17,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "target_level": {
+        "labelled_targets": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 1.0
+      },
+      "clean_sentence_false_correction_rate": 0.0556,
+      "clean_sentences": 18,
+      "false_flags": 1
+    }
+  },
+  "multilingual_heldout": {
+    "baseline": {
+      "sentences": 18,
+      "sentence_level": {
+        "TP": 4,
+        "FP": 11,
+        "FN": 0,
+        "TN": 3,
+        "precision": 0.2667,
+        "recall": 1.0,
+        "f1": 0.4211
+      },
+      "target_level": {
+        "labelled_targets": 4,
+        "detected": 4,
+        "detection_rate": 1.0,
+        "top1_among_detected": 0.5,
+        "top5_among_detected": 0.75,
+        "strict_correction_accuracy": 0.5
+      },
+      "clean_sentence_false_correction_rate": 0.7857,
+      "clean_sentences": 14,
+      "false_flags": 56
+    },
+    "proposed": {
+      "sentences": 18,
+      "sentence_level": {
+        "TP": 4,
+        "FP": 11,
+        "FN": 0,
+        "TN": 3,
+        "precision": 0.2667,
+        "recall": 1.0,
+        "f1": 0.4211
+      },
+      "target_level": {
+        "labelled_targets": 4,
+        "detected": 4,
+        "detection_rate": 1.0,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 1.0
+      },
+      "clean_sentence_false_correction_rate": 0.7857,
+      "clean_sentences": 14,
+      "false_flags": 56
+    },
+    "proposed+hindi": {
+      "sentences": 18,
+      "sentence_level": {
+        "TP": 4,
+        "FP": 1,
+        "FN": 0,
+        "TN": 13,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "target_level": {
+        "labelled_targets": 4,
+        "detected": 4,
+        "detection_rate": 1.0,
+        "top1_among_detected": 1.0,
+        "top5_among_detected": 1.0,
+        "strict_correction_accuracy": 1.0
+      },
+      "clean_sentence_false_correction_rate": 0.0714,
+      "clean_sentences": 14,
+      "false_flags": 1
+    }
+  },
+  "metric_definitions": {
+    "sentence_precision": "TP/(TP+FP); a sentence is positive if at least one token is flagged.",
+    "sentence_recall": "TP/(TP+FN) over sentences labelled as containing an error.",
+    "f1": "2PR/(P+R).",
+    "target_detection_rate": "Labelled error tokens that were flagged / all labelled error tokens.",
+    "top1_among_detected": "Detected targets whose first suggestion equals the expected correction / detected targets.",
+    "strict_correction_accuracy": "Targets with a correct first suggestion / all labelled targets (missed targets count as wrong).",
+    "false_correction_rate": "Error-free sentences with at least one flag / all error-free sentences.",
+    "false_flags": "Flagged tokens that are not labelled targets (all sentences)."
+  },
+  "dataset_caveats": [
+    "All datasets were written by the project authors; none is independent of the authors' expectations.",
+    "The *_dev sets were used while rules, thresholds and the Hindi lexicon were written; the *_heldout sets were written afterwards and scored once before any further change.",
+    "The multilingual sets contain only a few labelled English typos (dev 2, held-out 4); they measure unwanted flags on correct Hindi/code-mixed text, not Hindi spelling correction.",
+    "Sets are small (18-32 sentences); differences of one or two sentences are not statistically meaningful."
+  ],
+  "execution_environment": "pyspellchecker"
+}
